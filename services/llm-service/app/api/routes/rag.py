@@ -29,7 +29,8 @@ _SYSTEM = (
     "Do not invent facts. "
     "Respond with a single JSON object (no markdown outside JSON) with keys: "
     '`answer` (string, markdown allowed inside the string), '
-    '`cited_indices` (array of integers) listing which [n] passages you relied on.'
+    '`cited_indices` (array of integers) listing which [n] passages you relied on. '
+    "Use an empty array if no passage supports the answer."
 )
 
 
@@ -90,9 +91,12 @@ def _citations_from_parsed(
     if isinstance(cited_raw, list):
         seen: set[str] = set()
         for x in cited_raw:
+            # Accept quoted indices, but never coerce true or 1.7 to passage 1.
+            if type(x) is not int and not (isinstance(x, str) and x.strip().isdecimal()):
+                continue
             try:
                 idx = int(x)
-            except (TypeError, ValueError):
+            except ValueError:
                 continue
             ch = index_to_chunk.get(idx)
             if ch is None:
@@ -102,9 +106,6 @@ def _citations_from_parsed(
                 continue
             seen.add(key)
             citations.append(ch)
-
-    if not citations and index_to_chunk:
-        citations = [index_to_chunk[1]]
 
     return answer, citations
 
