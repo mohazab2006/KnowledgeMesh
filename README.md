@@ -6,13 +6,13 @@
 
 **Your documents. One place to ask. Answers you can prove.**
 
-Upload your team's documents, ask questions in plain English, and get answers tied to real source passages — not unchecked model text. Every response includes citations so you can verify exactly where the answer came from.
+Upload your team's documents, ask questions in plain English, and inspect the source passages the model cites. If the model cites no valid passages, the answer has an empty source list.
 
 ---
 
 ## What makes it different
 
-Most RAG tools return an answer and hope you trust it. KnowledgeMesh returns `cited_indices` alongside every response — passage-level references merged by the gateway so the UI can show you the exact source. Answers are provable, not just plausible.
+KnowledgeMesh maps the model's `cited_indices` to the passages included in its prompt. The query API returns those passages as `citations` with document titles and excerpts so you can check the answer against the original text.
 
 Workspaces are fully isolated. Documents uploaded to one workspace are never retrievable from another — enforced at the query and embedding level, not just the UI.
 

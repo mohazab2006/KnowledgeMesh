@@ -27,6 +27,8 @@ Public HTTP entry (via NGINX): **`/api/*`** → **gateway service** (prefix stri
 
 **Internal (not for browsers directly):** **`POST /v1/workspaces/{id}/search`** on **retrieval-service** (gateway forwards JWT). **`POST /v1/rag/complete`** and **`POST /v1/rag/complete/stream`** on **llm-service** (gateway only, Docker network). **`POST /v1/workspaces/{id}/documents/query-events`** on **ingestion** (gateway calls after each query or stream completes; same JWT).
 
+For both `/query` responses and `/query/stream` **`done`** events, `citations` lists the passages the model referenced, in first-cited order, once per chunk. If no reference matches a passage in the prompt, the list is empty even when `chunks_retrieved` is positive.
+
 **Data:** Postgres **`document_chunks`** stores text + **`pgvector`** embeddings; **retrieval-service** reads them (optional **MMR** rerank).
 
 OpenAPI: hit **`/docs`** on each service’s **direct** port during development; the gateway **proxies** paths to auth and ingestion without merging OpenAPI.
