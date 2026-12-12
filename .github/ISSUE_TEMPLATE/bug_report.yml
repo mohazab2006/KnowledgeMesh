@@ -1,0 +1,59 @@
+name: Bug report
+description: Something doesn't work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please check [`docs/how-to-run.md`](https://github.com/mohazab2006/KnowledgeMesh/blob/main/docs/how-to-run.md#troubleshooting) first: many setup problems are covered there.
+
+        **Security problem?** Don't file it here. See [SECURITY.md](https://github.com/mohazab2006/KnowledgeMesh/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the stack with `docker compose up --build -d --wait`
+        2. Upload a PDF in Documents
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Setup / Docker
+        - Frontend
+        - Auth / workspaces
+        - Upload / ingestion / worker
+        - Search / retrieval
+        - Answers / LLM
+        - Docs
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: |
+        Output of `docker compose logs <service> --tail 100` for the service involved.
+        **Remove API keys, passwords and other secrets before pasting.**
+      render: shell
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Docker Desktop version, browser, and LLM provider (OpenAI or Ollama).
+      placeholder: Windows 11, Docker Desktop 4.x, Chrome, OpenAI
+    validations:
+      required: true
