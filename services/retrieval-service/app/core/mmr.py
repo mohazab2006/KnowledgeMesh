@@ -42,24 +42,28 @@ def mmr_select(
     if top_k <= 0 or not rows:
         return []
     lam = min(1.0, max(0.0, lambda_mult))
-    remaining: list[tuple[RetrievedChunkOut, list[float]]] = list(rows)
+    remaining = list(range(len(rows)))
+    relevance = [cosine_sim(query_vec, emb) for _, emb in rows]
+    redundancy = [0.0] * len(rows)
     selected: list[RetrievedChunkOut] = []
-    selected_embs: list[list[float]] = []
 
     while len(selected) < top_k and remaining:
-        best_i = -1
-        best_score = -1e9
-        for i, (chunk, emb) in enumerate(remaining):
-            rel = cosine_sim(query_vec, emb)
-            if not selected_embs:
-                div = 0.0
-            else:
-                div = max(cosine_sim(emb, s) for s in selected_embs)
-            score = lam * rel - (1.0 - lam) * div
-            if score > best_score:
-                best_score = score
-                best_i = i
-        ch, emb = remaining.pop(best_i)
-        selected.append(ch)
-        selected_embs.append(emb)
+        best = max(
+            remaining,
+            key=lambda i: lam * relevance[i] - (1.0 - lam) * redundancy[i],
+        )
+        remaining.remove(best)
+        chunk, embedding = rows[best]
+        selected.append(chunk)
+        if len(selected) == top_k:
+            break
+        if lam == 1.0:
+            continue
+
+        # Only the newest selection can raise the running maximum. The first
+        # similarity replaces the initial zero because it may be negative.
+        for i in remaining:
+            similarity = cosine_sim(rows[i][1], embedding)
+            if len(selected) == 1 or similarity > redundancy[i]:
+                redundancy[i] = similarity
     return selected
