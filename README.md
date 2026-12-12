@@ -102,6 +102,15 @@ NGINX proxies the frontend and strips `/api` prefixes so internal services stay 
 
 ---
 
+## Contributing
+
+Contributions are welcome: bug reports, docs fixes, tests and features. Read
+[`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, checks and the pull request process, and look for
+issues labelled `good first issue` to get started. Please follow the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+---
+
 ## License
 
 KnowledgeMesh is open source under the [MIT License](LICENSE).
