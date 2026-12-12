@@ -10,6 +10,23 @@ Upload your team's documents, ask questions in plain English, and get answers ti
 
 ---
 
+## Quick start
+
+You need Docker Desktop and an OpenAI API key.
+
+```bash
+git clone https://github.com/mohazab2006/KnowledgeMesh.git
+cd KnowledgeMesh
+cp .env.example .env   # then set POSTGRES_*, JWT_SECRET and OPENAI_API_KEY
+docker compose up --build -d --wait
+```
+
+Open http://localhost:8080, create an account, upload a document and ask it a question.
+The full walkthrough, including how to generate the secrets and fixes for common setup problems,
+is in [`docs/how-to-run.md`](docs/how-to-run.md).
+
+---
+
 ## What makes it different
 
 Most RAG tools return an answer and hope you trust it. KnowledgeMesh returns `cited_indices` alongside every response — passage-level references merged by the gateway so the UI can show you the exact source. Answers are provable, not just plausible.
@@ -77,7 +94,7 @@ NGINX proxies the frontend and strips `/api` prefixes so internal services stay 
 
 | File | Contents |
 |---|---|
-| `docs/how-to-run.md` | Docker Compose setup, ports, Ollama profile |
+| `docs/how-to-run.md` | Setup walkthrough, ports, Ollama profile, troubleshooting |
 | `docs/architecture.md` | Request paths, data stores, security model |
 | `docs/repository-structure.md` | Directory map, RAG pipeline diagram |
 | `docs/api-overview.md` | Full HTTP surface |
