@@ -13,6 +13,16 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
 )
+logger = logging.getLogger(__name__)
+
+
+def _log_worker_exit(task: asyncio.Task) -> None:
+    """Surface a crashed worker loop instead of letting it die silently."""
+    if task.cancelled():
+        return
+    exc = task.exception()
+    if exc is not None:
+        logger.error("ingestion worker crashed", exc_info=exc)
 
 
 @asynccontextmanager
@@ -22,6 +32,7 @@ async def lifespan(_app: FastAPI):
 
     await init_db()
     task = asyncio.create_task(worker_loop(), name="ingestion-worker")
+    task.add_done_callback(_log_worker_exit)
     yield
     task.cancel()
     try:
