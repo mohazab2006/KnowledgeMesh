@@ -99,3 +99,9 @@ NGINX proxies the frontend and strips `/api` prefixes so internal services stay 
 | `docs/repository-structure.md` | Directory map, RAG pipeline diagram |
 | `docs/api-overview.md` | Full HTTP surface |
 | `docs/decisions.md` | Architecture decision records |
+
+---
+
+## License
+
+KnowledgeMesh is open source under the [MIT License](LICENSE).
